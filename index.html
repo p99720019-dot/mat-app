@@ -3,148 +3,118 @@
 <head>
   <meta charset="UTF-8">
   <title>Matpuls</title>
-  <style>
-    /* Svart bakgrunn på hele siden */
-    body {
-      background-color: black;
-      font-family: Arial, sans-serif;
-    }
-
-    /* Telefonen i midten */
-    .telefon {
-      width: 360px;
-      height: 700px;
-      background-color: white;
-      margin: 40px auto;
-      border: 12px solid #222;
-      border-radius: 40px;
-      padding: 20px;
-    }
-
-    h1 {
-      color: green;
-      font-size: 48px;
-      text-align: center;
-    }
-
-    /* Knappene */
-    button {
-      width: 100%;
-      padding: 15px;
-      margin-top: 10px;
-      background-color: green;
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-size: 18px;
-    }
-
-    input {
-      width: 90%;
-      padding: 10px;
-      margin-top: 10px;
-    }
-
-    /* Profilbildet på startsiden */
-    .profilbilde {
-      width: 200px;
-      display: block;
-      margin: 20px auto 40px auto;
-    }
-
-    /* Alle sidene er skjult i starten */
-    .side {
-      display: none;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <div class="telefon">
 
+    <!-- Linja øverst på telefonen -->
+    <div class="statuslinje">
+      <span>9:41</span>
+      <span>100%</span>
+    </div>
+
     <!-- Startside -->
     <div class="side" id="start">
-      <h1>Matpuls</h1>
+      <h1 class="stor">Matpuls</h1>
       <img src="profil.png" class="profilbilde">
       <button onclick="visSide('logginn')">Logg inn</button>
       <button onclick="visSide('registrer')">Registrer</button>
+      <p class="liten">Finn den billigste maten i nærheten</p>
     </div>
 
     <!-- Logg inn -->
     <div class="side" id="logginn">
       <h1>Logg inn</h1>
-      <input type="text" placeholder="Brukernavn">
-      <input type="password" placeholder="Passord">
-      <button onclick="visSide('hjem')">Logg inn</button>
-      <button onclick="visSide('start')">Tilbake</button>
+      <input type="text" id="brukernavn" placeholder="Brukernavn">
+      <input type="password" id="passord" placeholder="Passord">
+      <button onclick="loggInn()">Logg inn</button>
+      <button class="graa" onclick="visSide('start')">Tilbake</button>
     </div>
 
     <!-- Registrer -->
     <div class="side" id="registrer">
       <h1>Registrer</h1>
-      <input type="text" placeholder="Navn">
-      <input type="text" placeholder="Brukernavn">
-      <input type="password" placeholder="Passord">
-      <button onclick="visSide('hjem')">Lag bruker</button>
-      <button onclick="visSide('start')">Tilbake</button>
+      <input type="text" id="navn" placeholder="Navn">
+      <input type="text" id="nyttBrukernavn" placeholder="Brukernavn">
+      <input type="password" id="nyttPassord" placeholder="Passord">
+      <button onclick="registrer()">Lag bruker</button>
+      <button class="graa" onclick="visSide('start')">Tilbake</button>
     </div>
 
     <!-- Hjem -->
     <div class="side" id="hjem">
       <h1>Hjem</h1>
+      <p id="hei">Hei!</p>
+      <button onclick="visSide('sok')">Søk etter varer</button>
       <button onclick="visSide('handleliste')">Handleliste</button>
       <button onclick="visSide('tilbud')">Tilbud</button>
-      <button onclick="visSide('forbruk')">Forbruk</button>
+      <button onclick="visSide('forbruk')">Sparing</button>
+      <button class="graa" onclick="visSide('start')">Logg ut</button>
+    </div>
+
+    <!-- Søk etter varer -->
+    <div class="side" id="sok">
+      <h1>Søk</h1>
+      <input type="text" id="sokefelt" placeholder="Skriv en vare, f.eks. melk">
+      <button onclick="sok()">Søk</button>
+      <p id="resultat"></p>
     </div>
 
     <!-- Handleliste -->
     <div class="side" id="handleliste">
       <h1>Handleliste</h1>
-      <p><input type="checkbox"> Melk</p>
-      <p><input type="checkbox"> Brød</p>
-      <p><input type="checkbox"> Egg</p>
-      <p>Billigst totalt: Kiwi 112 kr</p>
-      <button onclick="visSide('hjem')">Tilbake</button>
+      <div id="liste">
+        <p><input type="checkbox" onclick="krysseAv(this)"> Melk</p>
+        <p><input type="checkbox" onclick="krysseAv(this)"> Brød</p>
+        <p><input type="checkbox" onclick="krysseAv(this)"> Egg</p>
+      </div>
+      <input type="text" id="nyVare" placeholder="Ny vare">
+      <button onclick="leggTilVare()">Legg til vare</button>
+      <p class="liten" id="antall">3 varer på lista</p>
+      <div class="boks">Billigst totalt: Kiwi 112 kr</div>
     </div>
 
     <!-- Tilbud -->
     <div class="side" id="tilbud">
       <h1>Tilbud</h1>
-      <p>Kylling 30 %</p>
-      <p>2 for 1 pasta</p>
-      <p>Ost 20 %</p>
-      <button onclick="visSide('hjem')">Tilbake</button>
+      <div class="boks">Kylling 30% avslag <br> <span class="liten">Rema 1000</span></div>
+      <div class="boks">2 for 1 på pasta <br> <span class="liten">Kiwi</span></div>
+      <div class="boks">Ost 20% avslag <br> <span class="liten">Coop Extra</span></div>
+      <div class="boks">Bananer 15 kr/kg <br> <span class="liten">Kiwi</span></div>
     </div>
 
-    <!-- Forbruk -->
+    <!-- Sparing -->
     <div class="side" id="forbruk">
-      <h1>Forbruk</h1>
-      <p>Denne uken: 450 kr</p>
-      <p>Uke 1: 400 kr</p>
-      <p>Uke 2: 520 kr</p>
-      <p>Uke 3: 380 kr</p>
-      <button onclick="visSide('hjem')">Tilbake</button>
+      <h1>Sparing</h1>
+      <p>Denne uken:</p>
+      <div class="boks">Brukt: 450 kr <br> Mål: <span id="maal">600</span> kr</div>
+      <input type="number" id="nyttMaal" placeholder="Skriv ditt mål i kr">
+      <button onclick="settMaal()">Sett mål</button>
+      <p>Fremgang:</p>
+      <div class="bar-bakgrunn">
+        <div class="bar" id="fremgang" style="width: 75%">75%</div>
+      </div>
+      <p>Siste 4 uker:</p>
+      <div class="bar" style="width: 66%">Uke 1: 400 kr</div>
+      <div class="bar" style="width: 87%">Uke 2: 520 kr</div>
+      <div class="bar" style="width: 63%">Uke 3: 380 kr</div>
+      <div class="bar" style="width: 75%">Uke 4: 450 kr</div>
+    </div>
+
+    <!-- Menyen nederst -->
+    <div class="meny" id="meny">
+      <button onclick="visSide('sok')">Søk</button>
+      <button onclick="visSide('handleliste')">Liste</button>
+      <button onclick="visSide('hjem')">Hjem</button>
+      <button onclick="visSide('tilbud')">Tilbud</button>
+      <button onclick="visSide('forbruk')">Sparing</button>
     </div>
 
   </div>
 
-  <script>
-    // Denne funksjonen skjuler alle sidene og viser bare den vi vil ha
-    function visSide(navn) {
-      document.getElementById("start").style.display = "none";
-      document.getElementById("logginn").style.display = "none";
-      document.getElementById("registrer").style.display = "none";
-      document.getElementById("hjem").style.display = "none";
-      document.getElementById("handleliste").style.display = "none";
-      document.getElementById("tilbud").style.display = "none";
-      document.getElementById("forbruk").style.display = "none";
-
-      document.getElementById(navn).style.display = "block";
-    }
-
-    // Startsiden vises først
-    visSide("start");
-  </script>
+  <script src="script.js"></script>
 
 </body>
 </html>

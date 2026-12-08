@@ -1,4 +1,4 @@
-// Denne funksjonen skjuler alle sidene og viser bare den vi vil ha
+// Bytter side
 function visSide(navn) {
   document.getElementById("start").style.display = "none";
   document.getElementById("logginn").style.display = "none";
@@ -11,7 +11,7 @@ function visSide(navn) {
 
   document.getElementById(navn).style.display = "block";
 
-  // Menyen nederst skal bare vises når man er logget inn
+  // Viser menyen når man er logget inn
   if (navn == "start" || navn == "logginn" || navn == "registrer") {
     document.getElementById("meny").style.display = "none";
   } else {
@@ -19,7 +19,7 @@ function visSide(navn) {
   }
 }
 
-// Her lagres brukeren som blir registrert
+// Lagrer brukeren
 let lagretBrukernavn = "";
 let lagretPassord = "";
 let antallVarer = 3;
@@ -39,7 +39,7 @@ function loggInn() {
   }
 }
 
-// Registrer ny bruker
+// Registrer
 function registrer() {
   let navn = document.getElementById("navn").value;
   let brukernavn = document.getElementById("nyttBrukernavn").value;
@@ -55,7 +55,7 @@ function registrer() {
   }
 }
 
-// Søk etter en vare og vis prisen i butikkene
+// Søk
 function sok() {
   let vare = document.getElementById("sokefelt").value.toLowerCase();
   let resultat = document.getElementById("resultat");
@@ -73,7 +73,7 @@ function sok() {
   }
 }
 
-// Legg til en ny vare i handlelista
+// Legg til vare
 function leggTilVare() {
   let vare = document.getElementById("nyVare").value;
 
@@ -85,7 +85,7 @@ function leggTilVare() {
   }
 }
 
-// Streker over en vare når man krysser den av
+// Kryss av vare
 function krysseAv(boks) {
   if (boks.checked) {
     boks.parentElement.className = "ferdig";
@@ -94,7 +94,7 @@ function krysseAv(boks) {
   }
 }
 
-// Setter et nytt forbruksmål
+// Sett mål
 function settMaal() {
   let maal = document.getElementById("nyttMaal").value;
 
@@ -105,7 +105,7 @@ function settMaal() {
     document.getElementById("maal").innerHTML = maal;
     document.getElementById("fremgang").innerHTML = prosent + "%";
 
-    // Baren kan ikke bli bredere enn 100%
+    // Maks 100%
     if (prosent > 100) {
       document.getElementById("fremgang").style.width = "100%";
       document.getElementById("fremgang").style.backgroundColor = "red";
@@ -117,5 +117,5 @@ function settMaal() {
   }
 }
 
-// Startsiden vises først
+// Starter på startsiden
 visSide("start");

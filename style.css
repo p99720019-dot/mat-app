@@ -1,10 +1,10 @@
-/* Svart bakgrunn på hele siden */
+/* Bakgrunn */
 body {
   background-color: black;
   font-family: Arial, sans-serif;
 }
 
-/* Telefonen i midten */
+/* Telefonen */
 .telefon {
   width: 360px;
   height: 700px;
@@ -16,7 +16,7 @@ body {
   position: relative;
 }
 
-/* Klokke og batteri øverst */
+/* Klokke og batteri */
 .statuslinje {
   display: flex;
   justify-content: space-between;
@@ -30,7 +30,7 @@ h1 {
   text-align: center;
 }
 
-/* Stor overskrift på startsiden */
+/* Stor overskrift */
 .stor {
   font-size: 48px;
 }
@@ -47,7 +47,7 @@ button {
   font-size: 18px;
 }
 
-/* Grå knapper for tilbake og logg ut */
+/* Grå knapper */
 .graa {
   background-color: gray;
 }
@@ -60,32 +60,32 @@ input {
   border-radius: 20px;
 }
 
-/* Avkrysningsboksene skal ikke være brede */
+/* Avkrysning */
 input[type="checkbox"] {
   width: auto;
 }
 
-/* Varer som er krysset av */
+/* Streket over */
 .ferdig {
   text-decoration: line-through;
   color: gray;
 }
 
-/* Profilbildet på startsiden */
+/* Profilbilde */
 .profilbilde {
   width: 200px;
   display: block;
   margin: 20px auto 40px auto;
 }
 
-/* Liten grå tekst */
+/* Liten tekst */
 .liten {
   font-size: 14px;
   color: gray;
   text-align: center;
 }
 
-/* Boks rundt tilbud og pris */
+/* Bokser */
 .boks {
   border: 2px solid green;
   border-radius: 10px;
@@ -93,7 +93,7 @@ input[type="checkbox"] {
   margin-top: 10px;
 }
 
-/* Søylene på forbruk */
+/* Søyler */
 .bar-bakgrunn {
   background-color: lightgray;
   border-radius: 10px;
@@ -107,7 +107,7 @@ input[type="checkbox"] {
   border-radius: 10px;
 }
 
-/* Menyen nederst */
+/* Meny */
 .meny {
   position: absolute;
   bottom: 20px;
@@ -123,7 +123,7 @@ input[type="checkbox"] {
   border-radius: 20px;
 }
 
-/* Alle sidene er skjult i starten */
+/* Skjuler alle sidene */
 .side {
   display: none;
 }
